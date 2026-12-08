@@ -19,8 +19,10 @@ const admin = document.getElementById("admin");
 
 const managerRole = sessionStorage.getItem("managerRole");
 
-if(managerRole !== "admin"){
-    location.replace("../login/login.html");
+if(managerRole === "staff"){
+    location.replace("./staff.html");
+}else if(managerRole !== "admin"){
+    location.replace("../login/admin.html");
 }
 
 version.textContent = `Ver ${appVersion}`;
