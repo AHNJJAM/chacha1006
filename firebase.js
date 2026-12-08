@@ -23,13 +23,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDJNLTppKlcIJrLS7F1gu6PYOyVmnKtsfU",
-    authDomain: "wany2608.firebaseapp.com",
-    databaseURL: "https://wany2608-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "wany2608",
-    storageBucket: "wany2608.firebasestorage.app",
-    messagingSenderId: "270617158648",
-    appId: "1:270617158648:web:6642e85eeb4155924bec0d"
+    apiKey: "AIzaSyDC47whlNchfYIzkQMr8Y0Xl3kuWDtXcUw",
+    authDomain: "euchabang-mypage.firebaseapp.com",
+    databaseURL: "https://euchabang-mypage-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "euchabang-mypage",
+    storageBucket: "euchabang-mypage.firebasestorage.app",
+    messagingSenderId: "1012258888820",
+    appId: "1:1012258888820:web:dc69f73c35010e59164521"
 };
 
 const app = initializeApp(firebaseConfig);
