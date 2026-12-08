@@ -17,14 +17,6 @@ const memberCount = document.getElementById("memberCount");
 const version = document.getElementById("version");
 const admin = document.getElementById("admin");
 
-const managerRole = sessionStorage.getItem("managerRole");
-
-if(managerRole === "staff"){
-    location.replace("./staff.html");
-}else if(managerRole !== "admin"){
-    location.replace("../login/admin.html");
-}
-
 version.textContent = `Ver ${appVersion}`;
 admin.textContent = `관리자 ${adminName}`;
 
