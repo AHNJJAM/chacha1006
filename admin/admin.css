@@ -1,0 +1,321 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Pretendard",sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    background:#FFF7CF;
+    color:#222;
+    overflow:hidden;
+}
+
+.layout{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:430px;
+    height:100dvh;
+    margin:0 auto;
+    padding-bottom:44px;
+}
+
+#topArea{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:100%;
+    padding:10px 4% 2px;
+}
+
+.adminTitle{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    white-space:nowrap;
+}
+
+.hello{
+    margin:0;
+    color:#666;
+    font-size:13px;
+}
+
+.title{
+    margin:0;
+    color:#222;
+    font-size:15px;
+    font-weight:700;
+}
+
+.excelLink{
+    margin-right:8px;
+    color:#1976D2;
+    font-size:13px;
+    font-weight:500;
+    text-decoration:underline;
+    white-space:nowrap;
+}
+
+#upperArea{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:flex-end;
+    width:100%;
+    padding:10px 4% 14px;
+}
+
+.memberTop{
+    display:flex;
+    align-items:center;
+    min-width:0;
+}
+
+.sectionTitle{
+    margin:0;
+    color:#555;
+    font-size:17px;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+.memberCount{
+    margin-left:-4px;
+    color:#888;
+    font-size:14px;
+    font-weight:400;
+    letter-spacing:-0.5px;
+}
+
+.upperInfo{
+    display:flex;
+    align-items:center;
+}
+
+.pointHeader{
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+
+.pointBtn{
+    width:80px;
+    height:30px;
+    padding:0;
+    border:none;
+    border-radius:10px;
+    color:#FFF;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+#plusBtn{
+    background:#43A047;
+}
+
+#plusBtn:hover{
+    background:#388E3C;
+}
+
+#minusBtn{
+    background:#EF5350;
+}
+
+#minusBtn:hover{
+    background:#D84343;
+}
+
+.line{
+    width:100%;
+    border:none;
+    border-top:1px solid #E5DDA8;
+}
+
+#contentArea{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    width:100%;
+    min-height:0;
+}
+
+.memberListHeader{
+    display:grid;
+    grid-template-columns:54px 84px 55px 84px 40px;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    min-height:30px;
+    padding:0 4%;
+    border-bottom:1px solid #E5DDA8;
+    background:#FFF1A8;
+    color:#333;
+    font-size:12px;
+    font-weight:600;
+}
+
+.memberListHeader div{
+    text-align:center;
+    white-space:nowrap;
+}
+
+.memberListHeader div:first-child{
+    text-align:left;
+}
+
+.memberListHeader div:last-child{
+    color:#D75A5A;
+}
+
+#memberList{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+}
+
+.memberItem{
+    display:grid;
+    grid-template-columns:54px 84px 55px 84px 40px;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    min-height:34px;
+    padding:6px 4%;
+    border-bottom:1px solid #EFE7BA;
+}
+
+.memberNick{
+    justify-self:start;
+    width:100%;
+    min-width:0;
+    overflow:hidden;
+    color:#222;
+    font-size:13px;
+    font-weight:700;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    cursor:pointer;
+}
+
+.memberPoint{
+    margin-left:1px;
+    color:#777;
+    font-size:12px;
+    font-weight:500;
+    white-space:nowrap;
+}
+
+.memberDate,
+.memberReturnDate{
+    justify-self:center;
+    color:#777;
+    font-size:11px;
+    text-align:center;
+    white-space:nowrap;
+}
+
+.stateSelect{
+    justify-self:center;
+    width:48px;
+    height:25px;
+    padding:0;
+    border:1px solid #66BB6A;
+    border-radius:8px;
+    background:#E8F5E9;
+    color:#2E7D32;
+    font-size:11px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.stateSelect.outing{
+    border-color:#FB8C00;
+    background:#FFE0B2;
+    color:#E65100;
+}
+
+.memberDeleteBtn{
+    justify-self:center;
+    padding:0;
+    border:none;
+    background:none;
+    color:#D32F2F;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.memberDeleteBtn:hover{
+    text-decoration:underline;
+}
+
+.hidden{
+    display:none;
+}
+
+#footerArea{
+    position:fixed;
+    left:50%;
+    bottom:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:100%;
+    max-width:430px;
+    min-height:44px;
+    padding:0 15px;
+    border-top:1px solid #D9D9D9;
+    background:rgba(255,255,255,.45);
+    transform:translateX(-50%);
+}
+
+#footerArea .left{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    text-align:left;
+}
+
+#footerArea .left>div{
+    color:#555;
+    font-size:9px;
+    font-weight:500;
+}
+
+#footerArea a{
+    color:#1976D2;
+    font-size:12.5px;
+    font-weight:500;
+    text-decoration:none;
+}
+
+#footerArea a:hover{
+    text-decoration:underline;
+}
+
+#footerArea .right{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    color:#777;
+    font-size:9.8px;
+    text-align:right;
+}
+
+#footerArea #version{
+    font-size:10.8px;
+    letter-spacing:0;
+}

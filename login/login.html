@@ -1,0 +1,110 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="ko" style="visibility:hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>으차방 MyPage</title>
+    <script type="module">
+        import {specialDayPeriod} from "../utils.js";
+
+        const style = document.createElement("link");
+        style.id = "pageStyle";
+        style.rel = "stylesheet";
+        style.href = specialDayPeriod()
+            ? "login크리스마스.css"
+            : "login.css";
+
+        style.onload = () => {
+            document.documentElement.style.visibility = "visible";
+        };
+
+        document.head.appendChild(style);
+    </script>
+</head>
+<body>
+    <div class="layout">
+        <header id="topArea">
+        </header>
+
+        <nav id="upperArea"></nav>
+
+        <main id="contentArea">
+            <div class="container">
+                <h1>으차방 MyPage</h1>
+                <input type="text" 
+                    id="nickname" placeholder="닉네임 2자를 입력하세요.">
+                <button id="enterBtn">로그인</button>
+            </div>
+        </main>
+
+        <footer id="footerArea">
+            <div class="left">
+                <div>카카오톡 오픈채팅</div>
+                <a href="https://open.kakao.com/o/g7b2DGti" target="_blank" rel="noopener noreferrer">
+                    8090 으차방
+                </a>
+            </div>
+            <div class="right">
+                <div id="version"></div>
+                <div id="admin"></div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="loginModal" class="loginModal hidden">
+        <div class="loginBox">
+            <div class="loginHeader">
+                <h2>으차방 멤버 로그인</h2>
+                <button id="memberCancelBtn" 
+                    class="closeBtn" 
+                    type="button" 
+                    aria-label="닫기"></button>
+            </div>
+            <input type="password" 
+                id="memberPassword" 
+                placeholder="비밀번호">
+            <p id="loginMessage"></p>
+            <div class="loginButton">
+                <button id="memberOkBtn">로그인</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pwSetModal" class="loginModal hidden">
+        <div class="loginBox">
+            <div class="loginHeader">
+                <h2>비밀번호 설정</h2>
+                <button id="pwSetCancelBtn" 
+                    class="closeBtn" 
+                    type="button" 
+                    aria-label="닫기"></button>
+            </div>
+            <input type="text" 
+                id="pwSetNickname" 
+                placeholder="닉네임">
+            <input type="password" 
+                id="newPw" 
+                placeholder="새 비밀번호">
+            <input type="password" 
+                id="newPwCheck" 
+                placeholder="새 비밀번호 확인">
+            <p id="pwSetMessage"></p>
+
+            <div class="loginButton">
+                <button id="pwSetOkBtn">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="warningModal" class="warningModal hidden">
+        <div class="warningBox">
+            <p id="warningText"></p>
+            <button id="warningOk">확인</button>
+        </div>
+    </div>
+
+    <script type="module" src="login.js"></script>
+    <script type="module" src="../admin/adminLogin.js"></script>
+</body>
+</html>

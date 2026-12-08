@@ -1,0 +1,112 @@
+/* mstate.css */
+#outingModal,
+#mstateModal{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:22px 8%;
+    background:rgba(0,0,0,.35);
+}
+#outingModal.hidden,
+#mstateModal.hidden{
+    display:none;
+}
+.outingBox,
+.mstateBox{
+    width:100%;
+    max-width:320px;
+    padding:26px 10%;
+    border-radius:18px;
+    background:#FFF;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.outingBox h3{
+    margin-bottom:22px;
+    color:#333;
+    font-size:20px;
+    font-weight:700;
+    text-align:center;
+}
+.returnDateBox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:26px;
+}
+.returnDateBox label{
+    flex:0 0 52px;
+    padding-left:8px;
+    color:#555;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+}
+#returnDate{
+    flex:1;
+    min-width:0;
+    height:40px;
+    padding:0 10px;
+    border:1px solid #D8D8D8;
+    border-radius:9px;
+    background:#FFF;
+    color:#333;
+    font-size:14px;
+    outline:none;
+}
+#returnDate:focus{
+    border-color:#FB8C00;
+}
+.mstateText{
+    margin-bottom:28px;
+    color:#333;
+    font-size:16px;
+    line-height:1.6;
+    text-align:center;
+    white-space:pre-line;
+    word-break:keep-all;
+}
+.outingBtnBox,
+.mstateBtnBox{
+    display:flex;
+    gap:10px;
+}
+.outingBtnBox button,
+.mstateBtnBox button{
+    flex:1;
+    height:40px;
+    padding:0;
+    border:none;
+    border-radius:9px;
+    color:#FFF;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+#outingSaveBtn{
+    background:#FB8C00;
+}
+#outingSaveBtn:hover{
+    background:#F57C00;
+}
+#outingCancelBtn{
+    background:#BDBDBD;
+}
+#outingCancelBtn:hover{
+    background:#9E9E9E;
+}
+#mstateConfirm{
+    background:#43A047;
+}
+#mstateConfirm:hover{
+    background:#388E3C;
+}
+#mstateCancel{
+    background:#BDBDBD;
+}
+#mstateCancel:hover{
+    background:#9E9E9E;
+}

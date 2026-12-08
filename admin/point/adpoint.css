@@ -1,0 +1,286 @@
+/* adpoint.css */
+#pointModal,
+#pointConfirmModal,
+#alertModal{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.4);
+}
+#pointModal.hidden,
+#pointConfirmModal.hidden,
+#alertModal.hidden{
+    display:none;
+}
+/* 포인트 입력 */
+#pointModal .pointBox{
+    display:flex;
+    flex-direction:column;
+    width:80%;
+    max-width:320px;
+    max-height:72dvh;
+    padding:18px 20px;
+    overflow:hidden;
+    border-radius:12px;
+    background:#FFF;
+}
+#pointTitle{
+    margin:0 0 12px;
+    color:#222;
+    font-size:15px;
+    font-weight:700;
+    text-align:center;
+}
+#pointTitle.plus{
+    color:#2E7D32;
+}
+#pointTitle.minus{
+    color:#D32F2F;
+}
+.pointScroll{
+    width:100%;
+    max-height:260px;
+    margin-bottom:12px;
+    overflow-x:hidden;
+    overflow-y:auto;
+}
+#pointRows{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    width:100%;
+}
+.pointRow{
+    display:grid;
+    grid-template-columns:60px minmax(0,1fr) 52px;
+    align-items:center;
+    gap:6px;
+    width:100%;
+}
+.pointRow input{
+    width:100%;
+    height:30px;
+    min-width:0;
+    margin:0;
+    padding:0 6px;
+    border:1px solid #DDD;
+    border-radius:6px;
+    outline:none;
+    background:#FFF;
+    color:#444;
+    font-size:12px;
+}
+.pointRow input:focus{
+    border-color:#999;
+}
+.pointRow input::placeholder{
+    color:#AAA;
+}
+.pointRow > :nth-child(1),
+.pointRow > :nth-child(2){
+    min-width:0;
+}
+.pointRow > :first-child{
+    text-align:center;
+}
+.pointRow > :first-child input{
+    text-align:center;
+}
+.pointRow input[type="number"]{
+    width:52px;
+    padding:0 3px;
+    text-align:center;
+    appearance:textfield;
+    -moz-appearance:textfield;
+}
+.pointRow input[type="number"]::-webkit-inner-spin-button,
+.pointRow input[type="number"]::-webkit-outer-spin-button{
+    margin:0;
+    -webkit-appearance:none;
+}
+.pointRow input[type="number"]:read-only{
+    background:#F5F5F5;
+    color:#555;
+}
+/* 내용 드롭다운 */
+.dropdown{
+    position:relative;
+    width:100%;
+    min-width:0;
+}
+.dropdownInput{
+    width:100%;
+}
+.dropdownList{
+    position:fixed;
+    z-index:99999;
+    display:none;
+    max-height:180px;
+    overflow-x:hidden;
+    overflow-y:auto;
+    border:1px solid #DDD;
+    border-radius:6px;
+    background:#FFF;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+.dropdownList.show{
+    display:block;
+}
+.dropdownItem{
+    width:100%;
+    padding:7px 8px;
+    color:#444;
+    font-size:12px;
+    text-align:left;
+    cursor:pointer;
+}
+.dropdownItem:hover{
+    background:#F5F5F5;
+}
+.dropdownItem.hidden{
+    display:none;
+}
+/* 적용 / 취소 */
+.pointBtnBox{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    margin-top:4px;
+}
+#pointApplyBtn,
+#pointCancelBtn{
+    flex:1;
+    height:34px;
+    padding:0;
+    border:none;
+    border-radius:7px;
+    color:#FFF;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+#pointApplyBtn{
+    background:#1976D2;
+}
+#pointApplyBtn:hover{
+    background:#1565C0;
+}
+#pointCancelBtn{
+    background:#BDBDBD;
+}
+#pointCancelBtn:hover{
+    background:#9E9E9E;
+}
+/* 포인트 적용 확인 */
+#pointConfirmModal .pointConfirmBox{
+    display:flex;
+    flex-direction:column;
+    width:80%;
+    max-width:320px;
+    max-height:72dvh;
+    padding:18px 20px;
+    overflow:hidden;
+    border-radius:12px;
+    background:#FFF;
+}
+.pointConfirmText{
+    margin:0 0 12px;
+    color:#222;
+    font-size:15px;
+    font-weight:700;
+    text-align:center;
+}
+.pointConfirmList{
+    width:100%;
+    max-height:260px;
+    margin-bottom:12px;
+    overflow-x:hidden;
+    overflow-y:auto;
+}
+.pointConfirmRow{
+    display:grid;
+    grid-template-columns:60px minmax(0,1fr) 52px;
+    align-items:center;
+    gap:6px;
+    width:100%;
+    min-height:25px;
+    font-size:12px;
+}
+.pointConfirmRow span:nth-child(1){
+    min-width:0;
+    overflow:hidden;
+    color:#444;
+    font-weight:600;
+    text-align:center;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.pointConfirmRow span:nth-child(2){
+    min-width:0;
+    overflow:hidden;
+    color:#444;
+    text-align:left;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.pointConfirmRow span:nth-child(3){
+    min-width:0;
+    color:#333;
+    font-weight:600;
+    text-align:center;
+    white-space:nowrap;
+}
+.pointConfirmBtnBox{
+    display:flex;
+    gap:8px;
+    width:100%;
+}
+#pointConfirmBtn,
+#pointConfirmCancelBtn{
+    flex:1;
+    height:34px;
+    padding:0;
+    border:none;
+    border-radius:7px;
+    color:#FFF;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+#pointConfirmBtn{
+    background:#1976D2;
+}
+#pointConfirmBtn:hover{
+    background:#1565C0;
+}
+#pointConfirmCancelBtn{
+    background:#BDBDBD;
+}
+#pointConfirmCancelBtn:hover{
+    background:#9E9E9E;
+}
+/* 알림 */
+#alertModal .alertBox{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:80%;
+    max-width:320px;
+    min-height:70px;
+    padding:18px 20px;
+    border-radius:12px;
+    background:#FFF;
+}
+#alertMessage{
+    margin:0;
+    color:#444;
+    font-size:13px;
+    line-height:1.6;
+    text-align:center;
+    white-space:pre-line;
+    word-break:keep-all;
+}

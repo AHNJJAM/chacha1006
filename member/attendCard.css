@@ -1,0 +1,303 @@
+/* attendCard.css */
+
+.attendanceCardOverlay{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    height:100dvh;
+    padding:20px;
+    overflow:hidden;
+    box-sizing:border-box;
+    background:rgba(0,0,0,.8);
+}
+
+.attendanceCardModal{
+    width:100%;
+    max-width:360px;
+    min-width:0;
+    margin:0 auto;
+    padding:0 6px;
+    box-sizing:border-box;
+    background:transparent;
+    text-align:center;
+}
+
+.attendanceCardTitle{
+    margin:0 0 8px;
+    color:#FFF;
+    font-size:24px;
+    font-weight:700;
+}
+
+.attendanceCardGuide{
+    margin:0 0 16px;
+    color:#FFF;
+    font-size:15px;
+    font-weight:500;
+}
+
+.attendanceCardGrid{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+    min-width:0;
+}
+
+.attendanceCard{
+    position:relative;
+    width:100%;
+    min-width:0;
+    padding:0;
+    border:none;
+    outline:none;
+    background:transparent;
+    cursor:pointer;
+    perspective:1000px;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.attendanceCard:nth-child(1){
+    grid-column:2 / span 2;
+}
+
+.attendanceCard:nth-child(2){
+    grid-column:4 / span 2;
+}
+
+.attendanceCard:nth-child(3){
+    grid-column:1 / span 2;
+}
+
+.attendanceCard:nth-child(4){
+    grid-column:3 / span 2;
+}
+
+.attendanceCard:nth-child(5){
+    grid-column:5 / span 2;
+}
+
+.attendanceCard:nth-child(6){
+    grid-column:2 / span 2;
+}
+
+.attendanceCard:nth-child(7){
+    grid-column:4 / span 2;
+}
+
+.attendanceCardInner{
+    position:relative;
+    display:block;
+    width:100%;
+    aspect-ratio:4 / 5;
+    transform-style:preserve-3d;
+    -webkit-transform-style:preserve-3d;
+}
+
+.attendanceCard.flipped .attendanceCardInner{
+    animation:
+        attendanceCardFlip
+        .72s
+        cubic-bezier(.22,.72,.18,1)
+        forwards;
+}
+
+@keyframes attendanceCardFlip{
+    0%{
+        transform:
+            rotateY(0deg)
+            rotateZ(0deg)
+            scale(1);
+    }
+
+    20%{
+        transform:
+            rotateY(35deg)
+            rotateZ(-2deg)
+            scale(1.04);
+    }
+
+    45%{
+        transform:
+            rotateY(100deg)
+            rotateZ(2deg)
+            scale(1.07);
+    }
+
+    70%{
+        transform:
+            rotateY(155deg)
+            rotateZ(-1deg)
+            scale(1.04);
+    }
+
+    100%{
+        transform:
+            rotateY(180deg)
+            rotateZ(0deg)
+            scale(1);
+    }
+}
+
+.attendanceCard.selected .attendanceCardInner::after{
+    position:absolute;
+    inset:-4px;
+    border-radius:14px;
+    pointer-events:none;
+    opacity:0;
+    box-shadow:
+        0 0 0 2px rgba(255,255,255,.9),
+        0 0 10px rgba(255,255,255,.9),
+        0 0 20px rgba(255,220,150,.8),
+        0 0 30px rgba(255,190,90,.5);
+    content:"";
+    animation:
+        attendanceCardFlash
+        .65s
+        ease-out
+        forwards;
+}
+
+@keyframes attendanceCardFlash{
+    0%{
+        opacity:0;
+        transform:scale(.9);
+    }
+
+    18%{
+        opacity:1;
+        transform:scale(1.03);
+    }
+
+    35%{
+        opacity:.75;
+        transform:scale(1.06);
+    }
+
+    60%{
+        opacity:.25;
+        transform:scale(1.08);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(1.1);
+    }
+}
+
+.attendanceCardFace{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    border-radius:10px;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+}
+
+.attendanceCardBack{
+    background:transparent;
+}
+
+.attendanceCardBack img{
+    display:block;
+    width:100%;
+    height:100%;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+.attendanceCardFront{
+    transform:rotateY(180deg);
+    border:1px solid #D8CBB9;
+    background:#FFFDF8;
+    box-shadow:0 3px 8px rgba(0,0,0,.08);
+}
+
+.attendanceCardFront.win{
+    color:#A65D3B;
+}
+
+.attendanceCardFront.lose{
+    color:#9A8C7D;
+}
+
+.attendanceCardFront strong{
+    font-size:20px;
+    font-weight:700;
+}
+
+.attendanceCard.selected{
+    transform:translateY(-4px);
+}
+
+.attendanceCard.selected .attendanceCardFace{
+    box-shadow:
+        0 0 0 3px #A65D3B,
+        0 4px 12px rgba(166,93,59,.3);
+}
+
+.attendanceCard:disabled{
+    cursor:default;
+}
+
+.attendanceCardResultPopup{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    height:100dvh;
+    padding:20px;
+    overflow:hidden;
+    box-sizing:border-box;
+    background:rgba(0,0,0,.25);
+}
+
+.attendanceCardResultBox{
+    width:100%;
+    max-width:260px;
+    margin:0 auto;
+    padding:22px 20px 18px;
+    border-radius:12px;
+    box-sizing:border-box;
+    background:#FFF;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+
+.attendanceCardResultMessage{
+    margin:0;
+    color:#4A4038;
+    font-size:20px;
+    font-weight:700;
+    line-height:1.5;
+    word-break:keep-all;
+}
+
+.attendanceCardResultButton{
+    width:100%;
+    height:40px;
+    margin-top:18px;
+    padding:0;
+    border:none;
+    border-radius:8px;
+    background:#A65D3B;
+    color:#FFF;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.attendanceCardResultButton:hover{
+    background:#8F4E31;
+}

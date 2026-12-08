@@ -1,0 +1,260 @@
+/* login.css */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Pretendard",sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+html,
+body{
+    width:100%;
+    height:100%;
+}
+body{
+    min-height:100dvh;
+    background:url("bgImage.webp") center bottom/cover no-repeat;
+}
+input{
+    user-select:text;
+}
+.layout{
+    display:flex;
+    flex-direction:column;
+    min-height:100dvh;
+    padding-bottom:44px;
+}
+#topArea{
+    min-height:36px;
+}
+#upperArea{
+    min-height:60px;
+}
+#contentArea{
+    display:flex;
+    flex:1;
+}
+.container{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    align-items:center;
+    padding-top:20px;
+}
+.container h1{
+    margin-bottom:18px;
+    color:#FFF;
+    font-size:28px;
+    font-weight:700;
+    text-shadow:0 3px 10px rgba(0,0,0,.45);
+}
+#nickname{
+    width:200px;
+    height:46px;
+    margin-bottom:12px;
+    padding:0 14px;
+    border:1px solid rgba(255,255,255,.65);
+    border-radius:12px;
+    outline:none;
+    background:rgba(255,255,255,.35);
+    color:#333;
+    font-size:19px;
+    text-align:center;
+    transition:.2s;
+}
+#nickname::placeholder{
+    color:#333;
+    font-size:16px;
+}
+#nickname:focus{
+    background:#FFF;
+}
+#enterBtn{
+    width:200px;
+    height:48px;
+    border:none;
+    border-radius:12px;
+    background:#2F7FA3;
+    color:#FFF;
+    font-size:20px;
+    font-weight:700;
+    cursor:pointer;
+}
+#enterBtn:hover{
+    background:#286F8F;
+}
+.loginModal,
+.warningModal{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:22px;
+    background:rgba(0,0,0,.45);
+}
+.hidden{
+    display:none;
+}
+.loginBox,
+.warningBox{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    width:80%;
+    max-width:360px;
+    padding:24px 18px;
+    border-radius:14px;
+    background:#FFF;
+    box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+.loginHeader{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    margin-bottom:12px;
+}
+.loginHeader h2{
+    color:#333;
+    font-size:19px;
+    font-weight:700;
+}
+.closeBtn{
+    position:absolute;
+    right:0;
+    width:22px;
+    height:22px;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+}
+.closeBtn::before,
+.closeBtn::after{
+    content:"";
+    position:absolute;
+    top:10px;
+    left:2px;
+    width:19px;
+    height:1px;
+    background:#333;
+}
+.closeBtn::before{
+    transform:rotate(45deg);
+}
+.closeBtn::after{
+    transform:rotate(-45deg);
+}
+.loginBox input{
+    width:80%;
+    height:34px;
+    border:none;
+    border-bottom:1px solid #CCC;
+    outline:none;
+    background:transparent;
+    color:#333;
+    font-size:17px;
+    text-align:center;
+}
+.loginBox input:focus{
+    border-bottom:2px solid #2F7FA3;
+}
+#memberPassword,
+#newPw,
+#newPwCheck{
+    font-size:22px;
+}
+#memberPassword::placeholder,
+#newPw::placeholder,
+#newPwCheck::placeholder{
+    font-size:17px;
+}
+.loginButton{
+    display:flex;
+    width:81%;
+}
+#memberOkBtn,
+#pwSetOkBtn,
+#warningOk{
+    width:100%;
+    height:40px;
+    border:none;
+    border-radius:8px;
+    background:#2F7FA3;
+    color:#FFF;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+#memberOkBtn:hover,
+#pwSetOkBtn:hover,
+#warningOk:hover{
+    background:#286F8F;
+}
+#loginMessage,
+#pwSetMessage{
+    color:#F13F86;
+    font-size:12px;
+    text-align:center;
+}
+#warningText{
+    color:#333;
+    font-size:15px;
+    line-height:1.6;
+    text-align:center;
+}
+#footerArea{
+    position:fixed;
+    left:50%;
+    bottom:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:100%;
+    max-width:430px;
+    min-height:44px;
+    padding:0 15px;
+    border-top:1px solid rgba(255,255,255,.35);
+    background:transparent;
+    transform:translateX(-50%);
+}
+#footerArea .left{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    text-align:left;
+}
+#footerArea .left>div{
+    color:#FFF;
+    font-size:10.2px;
+    font-weight:500;
+    letter-spacing:-0.4px;
+}
+#footerArea a{
+    color:#FFF;
+    font-size:12.8px;
+    font-weight:500;
+    letter-spacing:0.4px;
+    text-decoration:none;
+}
+#footerArea a:hover{
+    text-decoration:underline;
+}
+#footerArea .right{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    text-align:right;
+    color:#FFF;
+    font-size:9.8px;
+}
+#footerArea #version{
+    color:#FFF;
+    font-size:10.8px;
+    letter-spacing:0px;
+}
