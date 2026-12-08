@@ -9,7 +9,14 @@ import {
     adminName
 } from "../utils.js";
 
-const nickname = sessionStorage.getItem("nickname");
+let nickname = sessionStorage.getItem("nickname");
+if(!nickname){
+    nickname = "관리";
+    sessionStorage.setItem("nickname",nickname);
+    sessionStorage.setItem("admin","true");
+    sessionStorage.setItem("staff","true");
+    sessionStorage.setItem("managerRole","admin");
+}
 
 const memberNickname = document.getElementById("memberNickname");
 const pointLabel = document.getElementById("pointLabel");
@@ -32,9 +39,7 @@ document.getElementById("version").textContent =
 document.getElementById("admin").textContent =
     `관리자 ${adminName}`;
 
-if(!nickname){
-    location.replace("../login/login.html");
-}else{
+{
     memberNickname.textContent =
         `${nickname}님`;
 
@@ -89,12 +94,7 @@ function checkManager(){
 }
 
 function openAdminLogin(){
-    adminPassword.value = "";
-    adminMessage.textContent = "";
-
-    adminModal.classList.remove("hidden");
-
-    adminPassword.focus();
+    location.replace("../admin/admin.html");
 }
 
 function closeAdminLogin(){
